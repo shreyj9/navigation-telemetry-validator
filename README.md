@@ -105,3 +105,36 @@ sudo systemctl status navigation-validator
 journalctl -u navigation-validator -f
 ```
 
+
+## Real-World GPS Telemetry Analysis
+
+Interactive GPS validation dashboard with CSV uploads,
+trajectory maps, configurable anomaly detection,
+and downloadable validation reports.
+
+### Evaluation Results
+
+- Dataset: Microsoft GeoLife via MovingPandas
+- GPS observations: 5,908
+- Trajectories: 5
+- Flagged observations: 13 (0.22%)
+- Telemetry gaps: 8
+- Suspicious speed observations: 5
+- GPS processing throughput: 28,888 observations/sec
+- Automated tests: 16 passed
+
+### Run Dashboard
+
+    python -m streamlit run dashboard.py
+
+### Reproduce Results
+
+    python -m scripts.evaluate_gps
+    python -m pytest -q
+
+Dataset source:
+https://github.com/movingpandas/movingpandas
+
+Flagged observations are potential anomalies, not
+independently confirmed GPS failures. GPS processing
+runs in memory separately from PostgreSQL ingestion.

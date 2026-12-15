@@ -1,0 +1,15 @@
+{
+  "dataset": "Microsoft GeoLife sample via MovingPandas",
+  "observations": 5908,
+  "trajectories": 5,
+  "flagged_observations": 13,
+  "flagged_rate_percent": 0.22,
+  "max_speed_kmh": 180,
+  "max_gap_seconds": 300,
+  "anomaly_breakdown": {
+    "Telemetry gap": 8,
+    "Suspicious speed": 5
+  },
+  "processing_seconds": 0.2045,
+  "observations_per_second": 28888.17
+}
