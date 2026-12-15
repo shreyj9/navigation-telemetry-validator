@@ -5,3 +5,5 @@ __pycache__/
 benchmark_results.json
 *.pyc
 .DS_Store
+
+/data/

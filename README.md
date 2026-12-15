@@ -138,3 +138,8 @@ https://github.com/movingpandas/movingpandas
 Flagged observations are potential anomalies, not
 independently confirmed GPS failures. GPS processing
 runs in memory separately from PostgreSQL ingestion.
+
+### Download Demo Dataset
+
+    mkdir -p data
+    curl -fL https://raw.githubusercontent.com/movingpandas/movingpandas/main/tutorials/data/demodata_geolife.csv -o data/geolife.csv
