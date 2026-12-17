@@ -1,0 +1,19 @@
+{
+  "dataset": "Liverpool Route 14 Bus GPS",
+  "source": "UK Bus Open Data Service",
+  "license": "Open Government Licence",
+  "dataset_sha256": "53477fd9080a5410fccff7d5ce0ae26baa75498483b3cd212a56e8fec7a33db9",
+  "observations": 1533,
+  "vehicles": 8,
+  "trajectories": 16,
+  "flagged_observations": 1,
+  "flagged_rate_percent": 0.0652,
+  "max_speed_kmh": 100,
+  "max_gap_seconds": 120,
+  "anomaly_breakdown": {
+    "Telemetry gap": 1
+  },
+  "processing_seconds": 0.0562,
+  "observations_per_second": 27284.05,
+  "limitations": "Rule-based potential anomalies, not independently confirmed GPS failures. Thresholds are configurable bus-specific assumptions."
+}

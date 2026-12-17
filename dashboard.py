@@ -32,8 +32,22 @@ try:
         df = pd.read_csv(uploaded, sep=None, engine="python")
         st.info("Analyzing uploaded telemetry")
     else:
-        df = pd.read_csv("data/geolife.csv", sep=";")
-        st.info("Demo dataset: Microsoft GeoLife GPS trajectories")
+        demo = st.sidebar.selectbox(
+            "Demo dataset",
+            ["Liverpool Bus GPS", "Microsoft GeoLife"]
+        )
+
+        if demo == "Liverpool Bus GPS":
+            df = pd.read_csv(
+                "https://raw.githubusercontent.com/movingpandas/movingpandas-examples/main/data/liverpool_bus/route14_outbound.csv"
+            )
+            st.info("UK Bus Open Data Service — Crown copyright, Open Government Licence")
+        else:
+            df = pd.read_csv(
+                "https://raw.githubusercontent.com/movingpandas/movingpandas/main/tutorials/data/demodata_geolife.csv",
+                sep=";"
+            )
+            st.info("Demo dataset: Microsoft GeoLife via MovingPandas")
 
     df = df.rename(columns={
         "X": "longitude",
@@ -49,6 +63,13 @@ try:
     if not required.issubset(df.columns):
         st.error("CSV requires latitude, longitude and timestamp columns.")
         st.stop()
+
+    if {"vehicle_id", "trip_id"}.issubset(df.columns):
+        df["trajectory_id"] = (
+            df["vehicle_id"].astype(str)
+            + "-"
+            + df["trip_id"].astype(str)
+        )
 
     result = validate_trajectory(df, max_speed, max_gap)
 

@@ -143,3 +143,54 @@ runs in memory separately from PostgreSQL ingestion.
 
     mkdir -p data
     curl -fL https://raw.githubusercontent.com/movingpandas/movingpandas/main/tutorials/data/demodata_geolife.csv -o data/geolife.csv
+
+## Multi-Dataset Validation and Robustness Evaluation
+
+### Real-world datasets
+
+- Microsoft GeoLife: 5,908 observations, 5 trajectories.
+- Liverpool Bus GPS: 1,533 observations, 16 trajectories,
+  8 vehicle IDs.
+- Combined: 7,441 real GPS observations.
+- GPS validation throughput: over 27,000 observations/sec
+  in local in-memory evaluations.
+
+### Controlled evaluation
+
+- 800 controlled fault-injection cases.
+- 700/700 deliberately injected faults detected.
+- 100% precision and recall under controlled conditions.
+- 1,800 position-perturbation cases.
+- 100% flag rate for sampled 500m and 1km deviations.
+- 85.5% flag rate for sampled 250m deviations.
+- 42% flag rate for sampled 100m deviations.
+- 16 passing automated tests.
+
+### Reproduce experiments
+
+    python -m scripts.evaluate_gps
+    python -m scripts.evaluate_accuracy
+    python -m scripts.evaluate_robustness
+    python -m scripts.evaluate_liverpool
+    python -m pytest -q
+
+### Dataset attribution
+
+GeoLife: Microsoft Research Asia via MovingPandas.
+
+Liverpool: UK Bus Open Data Service.
+Contains public sector information licensed under the
+Open Government Licence v3.0.
+
+https://data.bus-data.dft.gov.uk/
+https://github.com/movingpandas/movingpandas-examples
+
+### Limitations
+
+Injected faults are controlled experiments, not independently
+annotated natural GPS anomalies. Negative controls were selected
+using baseline validation rules. Small GPS deviations may
+represent normal measurement noise.
+
+Performance measurements are local benchmarks and do not
+establish production-scale performance.

@@ -1,0 +1,63 @@
+{
+  "dataset": "GeoLife GPS trajectories",
+  "seed": 2026,
+  "max_speed_kmh": 180,
+  "max_gap_seconds": 300,
+  "evaluation": [
+    {
+      "injected_deviation_meters": 0,
+      "cases": 200,
+      "flagged": 0,
+      "flag_rate_percent": 0.0
+    },
+    {
+      "injected_deviation_meters": 5,
+      "cases": 200,
+      "flagged": 0,
+      "flag_rate_percent": 0.0
+    },
+    {
+      "injected_deviation_meters": 10,
+      "cases": 200,
+      "flagged": 0,
+      "flag_rate_percent": 0.0
+    },
+    {
+      "injected_deviation_meters": 25,
+      "cases": 200,
+      "flagged": 0,
+      "flag_rate_percent": 0.0
+    },
+    {
+      "injected_deviation_meters": 50,
+      "cases": 200,
+      "flagged": 32,
+      "flag_rate_percent": 16.0
+    },
+    {
+      "injected_deviation_meters": 100,
+      "cases": 200,
+      "flagged": 84,
+      "flag_rate_percent": 42.0
+    },
+    {
+      "injected_deviation_meters": 250,
+      "cases": 200,
+      "flagged": 171,
+      "flag_rate_percent": 85.5
+    },
+    {
+      "injected_deviation_meters": 500,
+      "cases": 200,
+      "flagged": 200,
+      "flag_rate_percent": 100.0
+    },
+    {
+      "injected_deviation_meters": 1000,
+      "cases": 200,
+      "flagged": 200,
+      "flag_rate_percent": 100.0
+    }
+  ],
+  "limitations": "Controlled position perturbations on real GPS data. Small deviations may represent normal GPS noise. Flag rates measure sensitivity, not detection accuracy."
+}

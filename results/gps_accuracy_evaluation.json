@@ -1,0 +1,61 @@
+{
+  "dataset": "GeoLife-derived controlled fault injection",
+  "dataset_sha256": "d25362f9afb52aeaee1d7eddbe07a9c34e7033cda68417e09cb76f7a4a14fbd8",
+  "seed": 42,
+  "source_observations": 5908,
+  "evaluation_cases": 800,
+  "injected_faults": 700,
+  "negative_controls": 100,
+  "true_positives": 700,
+  "false_positives": 0,
+  "true_negatives": 100,
+  "false_negatives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "false_positive_rate": 0.0,
+  "accuracy": 1.0,
+  "per_fault_results": {
+    "clean": {
+      "cases": 100,
+      "correct_classification": 100,
+      "classification_rate": 1.0
+    },
+    "invalid_latitude": {
+      "cases": 100,
+      "correct_classification": 100,
+      "classification_rate": 1.0
+    },
+    "invalid_longitude": {
+      "cases": 100,
+      "correct_classification": 100,
+      "classification_rate": 1.0
+    },
+    "invalid_timestamp": {
+      "cases": 100,
+      "correct_classification": 100,
+      "classification_rate": 1.0
+    },
+    "duplicate_timestamp": {
+      "cases": 100,
+      "correct_classification": 100,
+      "classification_rate": 1.0
+    },
+    "out_of_order": {
+      "cases": 100,
+      "correct_classification": 100,
+      "classification_rate": 1.0
+    },
+    "gps_jump": {
+      "cases": 100,
+      "correct_classification": 100,
+      "classification_rate": 1.0
+    },
+    "telemetry_gap": {
+      "cases": 100,
+      "correct_classification": 100,
+      "classification_rate": 1.0
+    }
+  },
+  "limitations": "Controlled injected faults on real GPS observations. Negative controls are selected using baseline rules, not independent ground-truth annotations. Results do not establish natural anomaly detection accuracy."
+}
